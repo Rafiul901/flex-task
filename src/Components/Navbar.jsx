@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router';
-
+import logo from '../assets/logo1.jpg'
 const Navbar = () => {
 
       const links =<>
-      <Link className=' text-blue-800' to = '/'><li>Home</li></Link>
-    <Link className=' text-blue-800' to = '/pro'> <li>Add Task</li></Link>
-    <Link className=' text-blue-800' to = '/faq'> <li>Browse Tasks</li></Link>
-    <Link className=' text-blue-800' to = '/faq'> <li>My Posted Tasks</li></Link>
+      <Link className=' text-blue-800 link link-hover font-semibold' to = '/'><li>Home</li></Link>
+    <Link className=' text-blue-800 link link-hover font-semibold' to = '/add'> <li>Add Task</li></Link>
+    <Link className=' text-blue-800 link link-hover font-semibold' to = '/brows'> <li>Browse Tasks</li></Link>
+    <Link className=' text-blue-800 link link-hover font-semibold' to = '/posts'> <li>My Posted Tasks</li></Link>
     </>
     return (
        <div className="navbar bg-base-100 shadow-sm ">
@@ -22,15 +22,20 @@ const Navbar = () => {
  {links}
       </ul>
     </div>
-    <a className="btn btn-ghost text-xl">FlexTask</a>
+    <div className='flex'>
+               <img className='w-12 hidden md:inline rounded-full' src={logo} alt="" />
+                <a className="btn btn-ghost text-xl text-cyan-700 font-bold">FlexTask</a>
+   
+             </div>
   </div>
   <div className="navbar-center hidden lg:flex">
     <ul className="menu menu-horizontal px-1">
     <div className='flex gap-10'>{links}</div>
     </ul>
   </div>
-  <div className="navbar-end">
+  <div className="navbar-end gap-2">
     <a className="btn btn-neutral btn-outline b sm:btn-sm md:btn-md lg:btn-md  font-bold">Login</a>
+    <a className="btn btn-neutral btn-outline b sm:btn-sm md:btn-md lg:btn-md  font-bold">SignUp</a>
   </div>
 </div>
     );

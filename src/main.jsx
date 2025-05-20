@@ -7,6 +7,9 @@ import {
   RouterProvider,
 } from "react-router";
 import Home from './Components/Home.jsx';
+import AddTask from './Components/AddTask.jsx';
+import BrowsTasks from './Components/BrowsTasks.jsx';
+import MyPostTasks from './Components/MyPostTasks.jsx';
 
 const router = createBrowserRouter([
   {
@@ -14,7 +17,18 @@ const router = createBrowserRouter([
     element: <Home></Home>,
     children:[
 
-      
+      {
+        path:'/add',
+        element:<AddTask></AddTask>
+      },
+      {
+        path:'/brows',
+        element:<BrowsTasks></BrowsTasks>
+      },
+      {
+        path:'/posts',
+        element:<MyPostTasks></MyPostTasks>
+      },
     ]
   },
 ]);
