@@ -1,0 +1,35 @@
+import React from 'react';
+import logo from '../assets/logo1.jpg'
+import fb from '../assets/fb.jpg'
+import x from '../assets/x.png'
+import yt from '../assets/download.png'
+const Footer = () => {
+    return (
+       <footer className="footer sm:footer-horizontal bg-neutral text-neutral-content p-10 mt-10">
+  <aside>
+<img className='w-12 h-12 rounded-xl' src={logo} alt="" />
+    <p>
+     <span  className='font-extrabold text-cyan-400'> FlexTask</span>
+      <br />
+      Fueling the Future of Freelance
+    </p>
+  </aside>
+  <nav>
+    <h6 className="footer-title">Social</h6>
+    <div className="grid grid-flow-col gap-4">
+      <a href="https://www.facebook.com/rmamit.tajib" >
+                 <img className="w-8 rounded-full" src={fb} alt="Facebook" />
+               </a>
+               <a href="https://x.com/Curious093270" target="_blank" rel="noopener noreferrer">
+                 <img className="w-8 rounded-full" src={x} alt="X (Twitter)" />
+               </a>
+               <a href="https://www.youtube.com/@eccentric10" target="_blank" rel="noopener noreferrer">
+                 <img className="w-8 rounded-full" src={yt} alt="YouTube" />
+               </a>
+    </div>
+  </nav>
+</footer>
+    );
+};
+
+export default Footer;

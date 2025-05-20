@@ -10,11 +10,22 @@ import Home from './Components/Home.jsx';
 import AddTask from './Components/AddTask.jsx';
 import BrowsTasks from './Components/BrowsTasks.jsx';
 import MyPostTasks from './Components/MyPostTasks.jsx';
+import Error from './Components/Error.jsx';
+import Middle from './Components/Middle.jsx';
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Home></Home>,
+    children:[
+
+      
+    ]
+  },
+  
+  {
+   
+    element: <Middle></Middle>,
     children:[
 
       {
@@ -29,8 +40,16 @@ const router = createBrowserRouter([
         path:'/posts',
         element:<MyPostTasks></MyPostTasks>
       },
+ 
     ]
   },
+
+   {
+    path:'*',
+    element:<Error></Error>
+  }
+
+
 ]);
 
 
