@@ -8,7 +8,7 @@ console.log(useLoad);
 
 
     return (
-<div className='grid grid-cols-2'>
+<div className='grid lg:grid-cols-2'>
   {
     useLoad.map(user => <CardContainer key={user._id} user ={user}></CardContainer>)
   }
