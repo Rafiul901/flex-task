@@ -19,6 +19,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Loader><Home></Home></Loader>,
+    loader:()=> fetch('http://localhost:3000/featured'),
     children:[
 
       

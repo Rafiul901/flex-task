@@ -14,8 +14,10 @@ const Loader = ({ children }) => {
   return (
     <div>
       {loading ? (
-        <div className="flex justify-center items-center h-screen">
-          <span className="loading loading-bars loading-xl"></span>
+        <div className="flex justify-center items-center h-screen gap-3">
+         
+
+<span className="loading loading-bars loading-xl"></span>
         </div>
       ) : (
         children
