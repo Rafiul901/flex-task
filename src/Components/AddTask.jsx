@@ -21,7 +21,7 @@ const AddTask = () => {
         })
     }
     return (
-         <div className="max-w-2xl mx-auto my-5 p-6 bg-cyan-50 shadow-xl rounded-2xl mt-10">
+         <div className="max-w-2xl mx-auto my-5 p-6 bg-green-50 shadow-xl rounded-2xl mt-10">
       <h2 className="text-2xl font-bold mb-6 text-center">Add Task</h2>
       
       <form onSubmit={handleAdd} className="space-y-4">
@@ -105,7 +105,7 @@ const AddTask = () => {
         <div className="text-center">
           <button
             type="submit"
-            className="btn bg-blue-600 text-white hover:bg-blue-700"
+            className="btn bg-blue-600 text-white hover:bg-green-500"
           >
             Add Task
           </button>

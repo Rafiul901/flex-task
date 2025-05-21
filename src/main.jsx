@@ -34,7 +34,8 @@ const router = createBrowserRouter([
       },
       {
         path:'/brows',
-        element:<BrowsTasks></BrowsTasks>
+        element:<BrowsTasks></BrowsTasks>,
+        loader:()=> fetch('http://localhost:3000/users'),
       },
       {
         path:'/posts',
