@@ -1,4 +1,5 @@
 import React from 'react';
+import Swal from 'sweetalert2';
 
 const AddTask = () => {
     const handleAdd =(e)=>{
@@ -19,6 +20,13 @@ const AddTask = () => {
         .then(data =>{
             console.log(data);
         })
+
+      
+Swal.fire({
+  title: "Task Successfully added!",
+  icon: "success",
+  draggable: true
+});
     }
     return (
          <div className="max-w-2xl mx-auto my-5 p-6 bg-green-50 shadow-xl rounded-2xl mt-10">

@@ -12,11 +12,13 @@ import BrowsTasks from './Components/BrowsTasks.jsx';
 import MyPostTasks from './Components/MyPostTasks.jsx';
 import Error from './Components/Error.jsx';
 import Middle from './Components/Middle.jsx';
+import TaskDetails from './Components/TaskDetails.jsx';
+import Loader from './Components/Loader.jsx';
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Home></Home>,
+    element: <Loader><Home></Home></Loader>,
     children:[
 
       
@@ -25,7 +27,7 @@ const router = createBrowserRouter([
   
   {
    
-    element: <Middle></Middle>,
+    element: <Loader><Middle></Middle></Loader>,
     children:[
 
       {
@@ -41,13 +43,18 @@ const router = createBrowserRouter([
         path:'/posts',
         element:<MyPostTasks></MyPostTasks>
       },
+      {
+        path:'/task/:id',
+        element:<TaskDetails></TaskDetails>,
+        loader:()=> fetch('http://localhost:3000/users'),
+      }
  
     ]
   },
 
    {
     path:'*',
-    element:<Error></Error>
+    element:<Loader><Error></Error></Loader>
   }
 
 
