@@ -47,7 +47,7 @@ const Login = () => {
           <label className="label">Email</label>
           <input name='email' type="email" className="input input-bordered w-full" placeholder="Email" />
           <label className="label">Password</label>
-          <input name='password' type="password" className="input input-bordered w-full" placeholder="Password" />
+          <input name='password' type="password" className="input input-bordered w-full" placeholder="Password" pattern="^(?=.*[a-z])(?=.*[A-Z]).{6,}$" />
           <button className="btn btn-neutral mt-4 w-full">Login</button>
         </form>
       </div>

@@ -11,7 +11,7 @@ console.log('log out is done');
 logOut().then(()=>{
 Swal.fire({
   
-  title: "Successfully Logged Out!",
+  title: "Logged Out!",
   icon: "success"
 });
 }).catch((error)=>{
