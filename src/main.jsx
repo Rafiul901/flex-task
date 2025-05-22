@@ -14,6 +14,10 @@ import Error from './Components/Error.jsx';
 import Middle from './Components/Middle.jsx';
 import TaskDetails from './Components/TaskDetails.jsx';
 import Loader from './Components/Loader.jsx';
+import AuthLayout from './Components/AuthLayout.jsx';
+import Login from './Components/Login.jsx';
+import SignUp from './Components/SignUp.jsx';
+import AuthProvider from './Components/AuthProvider.jsx';
 
 const router = createBrowserRouter([
   {
@@ -52,6 +56,22 @@ const router = createBrowserRouter([
  
     ]
   },
+  {
+    element:<AuthLayout></AuthLayout>,
+    children:[
+
+      {
+        path:'/login',
+        element:<Login></Login>
+      },
+      {
+        path:'/signup',
+        element:<SignUp></SignUp>
+      },
+    ]
+    
+  },
+  
 
    {
     path:'*',
@@ -65,6 +85,6 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-     <RouterProvider router={router} />
+     <AuthProvider><RouterProvider router={router} /></AuthProvider>
   </StrictMode>,
 )

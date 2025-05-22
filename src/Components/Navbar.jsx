@@ -1,7 +1,24 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link } from 'react-router';
 import logo from '../assets/logo1.jpg'
+import { AuthContext } from './AuthProvider';
+import Swal from 'sweetalert2';
 const Navbar = () => {
+
+  const {user,logOut}= use(AuthContext);
+  const handleLogOut =()=>{
+console.log('log out is done');
+logOut().then(()=>{
+Swal.fire({
+  
+  title: "Successfully Logged Out!",
+  icon: "success"
+});
+}).catch((error)=>{
+console.log(error);
+});
+  }
+
 
       const links =<>
       <Link className=' text-blue-800 link link-hover font-semibold' to = '/'><li>Home</li></Link>
@@ -10,7 +27,8 @@ const Navbar = () => {
     <Link className=' text-blue-800 link link-hover font-semibold' to = '/posts'> <li>My Posted Tasks</li></Link>
     </>
     return (
-       <div className="navbar bg-base-100 shadow-sm ">
+       <div className="navbar bg-base-100 shadow-sm  ">
+        <div>{user && user.email}</div>
   <div className="navbar-start">
     <div className="dropdown">
       <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -34,9 +52,9 @@ const Navbar = () => {
     </ul>
   </div>
   <div className="navbar-end gap-2">
+    {user ? <button onClick={handleLogOut} className='btn btn-neutral btn-outline b sm:btn-sm md:btn-md lg:btn-md  font-bold '>LogOut</button> : <Link to='/login' className="btn btn-neutral btn-outline b sm:btn-sm md:btn-md lg:btn-md  font-bold">Login</Link>}
     
-    <a className="btn btn-neutral btn-outline b sm:btn-sm md:btn-md lg:btn-md  font-bold">Login</a>
-    <a className="btn btn-neutral btn-outline b sm:btn-sm md:btn-md lg:btn-md  font-bold">SignUp</a>
+    <Link to='/signup' className="btn btn-neutral btn-outline b sm:btn-sm md:btn-md lg:btn-md  font-bold">SignUp</Link>
   </div>
 </div>
     );
