@@ -8,11 +8,31 @@ import "swiper/css/effect-fade";
 import imageOne from "../assets/img1.jpg";
 import imageTwo from "../assets/img2.jpg";
 import imageThree from "../assets/img3.jpg";
+import { Typewriter } from "react-simple-typewriter";
 
 const bannerData = [
-  { image: imageOne, title: " Empowering Freelance Talent, One Project at a Time", slogan: "Connect. Collaborate. Succeed." },
-  { image: imageTwo, title: "One Platform, Endless Possibilities!", slogan: "Freelancing Made Simple." },
-  { image: imageThree, title: "A Global Hub for Freelancers & Clients", slogan: "Exploring new horizons." }
+  { image: imageOne, title: " Empowering Freelance Talent, One Project at a Time", slogan: 
+     <Typewriter
+                    words={[
+                     "Connect. Collaborate. Succeed." 
+                    ]}
+                    loop={1} 
+                    typeSpeed={30}                    
+                  />},
+  { image: imageTwo, title: "One Platform, Endless Possibilities!", slogan: <Typewriter
+                    words={[
+                    "Freelancing Made Simple."
+                    ]}
+                    loop={1} 
+                    typeSpeed={60}                    
+                  />},  
+  { image: imageThree, title: "A Global Hub for Freelancers & Clients", slogan: <Typewriter
+                    words={[
+                     "Exploring new horizons."  
+                    ]}
+                    loop={1} 
+                    typeSpeed={90}                    
+                  />}
 ];
 
 const Banner = () => {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router";
+import { PropagateLoader } from "react-spinners";
 
 
 const Loader = ({ children }) => {
@@ -15,9 +16,9 @@ const Loader = ({ children }) => {
     <div>
       {loading ? (
         <div className="flex justify-center items-center h-screen gap-3">
-         
+         <PropagateLoader />
 
-<span className="loading loading-bars loading-xl"></span>
+
         </div>
       ) : (
         children
