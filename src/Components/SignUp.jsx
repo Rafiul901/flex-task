@@ -1,9 +1,14 @@
 import React, { use } from 'react';
 import { AuthContext } from './AuthProvider';
 import Swal from 'sweetalert2';
+import { useLocation, useNavigate } from 'react-router';
 
 const SignUp = () => {
     const {createUser,setUser} =use(AuthContext);
+const location = useLocation();
+    console.log(location  );
+    const navigate = useNavigate();
+
     const handleSignUp =(e)=>{
         e.preventDefault();
         const name = e.target.name.value;
@@ -17,6 +22,7 @@ const SignUp = () => {
     const user = userCredential.user;
     console.log(user);
     setUser(user);
+    navigate(`${location.state ? location.state : '/'}`);
 
     Swal.fire({
   title: "Signed Up Successfully!",

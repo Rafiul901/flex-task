@@ -18,6 +18,7 @@ import AuthLayout from './Components/AuthLayout.jsx';
 import Login from './Components/Login.jsx';
 import SignUp from './Components/SignUp.jsx';
 import AuthProvider from './Components/AuthProvider.jsx';
+import Private from './Components/Private.jsx';
 
 const router = createBrowserRouter([
   {
@@ -37,7 +38,7 @@ const router = createBrowserRouter([
 
       {
         path:'/add',
-        element:<AddTask></AddTask>
+        element:<Private><AddTask></AddTask></Private>
       },
       {
         path:'/brows',
@@ -46,11 +47,11 @@ const router = createBrowserRouter([
       },
       {
         path:'/posts',
-        element:<MyPostTasks></MyPostTasks>
+        element:<Private><MyPostTasks></MyPostTasks></Private>
       },
       {
         path:'/task/:id',
-        element:<TaskDetails></TaskDetails>,
+        element:<Private><TaskDetails></TaskDetails></Private>,
         loader:()=> fetch('http://localhost:3000/users'),
       }
  

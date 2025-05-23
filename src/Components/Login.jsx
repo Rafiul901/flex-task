@@ -1,8 +1,12 @@
 import React, { use } from 'react';
 import { AuthContext } from './AuthProvider';
+import { useLocation, useNavigate } from 'react-router';
 
 const Login = () => {
     const {logIn}=use(AuthContext);
+    const location = useLocation();
+    console.log(location  );
+    const navigate = useNavigate();
     const handleLogin =(e)=>{
         e.preventDefault();
          
@@ -15,6 +19,7 @@ const Login = () => {
     // Signed in 
     const user = userCredential.user;
     console.log(user);
+    navigate(`${location.state ? location.state : '/'}`);
     // ...
   })
   .catch((error) => {
