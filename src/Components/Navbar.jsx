@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import logo from '../assets/logo1.jpg'
 import { AuthContext } from './AuthProvider';
 import Swal from 'sweetalert2';
+import icon from '../assets/user.png'
 const Navbar = () => {
 
   const {user,logOut}= use(AuthContext);
@@ -28,7 +29,7 @@ console.log(error);
     </>
     return (
        <div className="navbar bg-base-100 shadow-sm  ">
-        <div>{user && user.email}</div>
+        
   <div className="navbar-start">
     <div className="dropdown">
       <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -51,7 +52,25 @@ console.log(error);
     <div className='flex gap-10'>{links}</div>
     </ul>
   </div>
+ 
   <div className="navbar-end gap-2">
+    
+     <div className="tooltip tooltip-left" data-tip={user?.displayName || 'Guest'}>
+  {user ? (
+    <img
+      className="w-10 h-10 rounded-full"
+      src={user.photoURL}
+      alt="User"
+    />
+  ) : (
+    <img
+      className="w-10 h-10"
+      src={icon}
+      alt="Default Icon"
+    />
+  )}
+</div>
+
     {user ? <button onClick={handleLogOut} className='btn btn-neutral btn-outline b sm:btn-sm md:btn-md lg:btn-md  font-bold '>LogOut</button> : <Link to='/login' className="btn btn-neutral btn-outline b sm:btn-sm md:btn-md lg:btn-md  font-bold">Login</Link>}
     
     <Link to='/signup' className="btn btn-neutral btn-outline b sm:btn-sm md:btn-md lg:btn-md  font-bold">SignUp</Link>

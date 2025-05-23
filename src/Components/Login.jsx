@@ -1,8 +1,22 @@
 import React, { use } from 'react';
 import { AuthContext } from './AuthProvider';
 import { useLocation, useNavigate } from 'react-router';
+import app from '../Components/firebase.init'; 
+
+import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 
 const Login = () => {
+ const auth = getAuth(app);
+ const provider = new GoogleAuthProvider
+const handleGoogleSignIn =()=>{
+signInWithPopup(auth,provider)
+.then(result =>{
+console.log(result);
+}).catch(error =>{
+  console.log(error);
+})
+}
+
     const {logIn}=use(AuthContext);
     const location = useLocation();
     console.log(location  );
@@ -32,7 +46,7 @@ const Login = () => {
         <div >
 <div className="hero bg-base-200 min-h-screen flex items-center justify-center p-4">
   <div className="w-full max-w-md lg:w-1/4 lg:flex lg:flex-col lg:items-center">
-    <button className="btn border-blue-500 border-2 mb-5 bg-white text-black w-full lg:w-auto">
+    <button onClick={handleGoogleSignIn } className="btn border-blue-500 border-2 mb-5 bg-white text-black w-full lg:w-auto">
       <svg aria-label="Google logo" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
         <g>
           <path d="m0 0H512V512H0" fill="#fff"></path>
