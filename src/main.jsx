@@ -25,7 +25,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Loader><Home></Home></Loader>,
-    loader:()=> fetch('http://localhost:3000/featured'),
+    loader:()=> fetch('https://backend-gray-eight-74.vercel.app/featured'),
     children:[
 
       
@@ -44,7 +44,7 @@ const router = createBrowserRouter([
       {
         path:'/brows',
         element:<BrowsTasks></BrowsTasks>,
-        loader:()=> fetch('http://localhost:3000/users'),
+        loader:()=> fetch('https://backend-gray-eight-74.vercel.app/users'),
       },
       {
         path:'/posts',
@@ -54,12 +54,12 @@ const router = createBrowserRouter([
       {
         path:'/task/:id',
         element:<Private><TaskDetails></TaskDetails></Private>,
-        loader:()=> fetch('http://localhost:3000/users'),
+        loader:()=> fetch('https://backend-gray-eight-74.vercel.app/users'),
       },
       {
         path:'/update/:id',
         element:<Private><Update></Update></Private>,
-        loader:({params})=> fetch(`http://localhost:3000/tasks/${params.id}`)
+        loader:({params})=> fetch(`https://backend-gray-eight-74.vercel.app/${params.id}`)
       }
  
     ]

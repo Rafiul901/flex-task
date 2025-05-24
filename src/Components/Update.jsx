@@ -14,7 +14,7 @@ const Update = () => {
       console.log({taskData});
 
 
-      fetch(`http://localhost:3000/tasks/${_id}`,{
+      fetch(`https://backend-gray-eight-74.vercel.app/${_id}`,{
 
         method:'PUT',
         headers:{

@@ -16,7 +16,7 @@ const AddTask = () => {
     taskData.userEmail = user?.email;
     taskData.userName = user?.displayName;
 
-    fetch('http://localhost:3000/tasks', {
+    fetch('https://backend-gray-eight-74.vercel.app/tasks', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
