@@ -37,8 +37,8 @@ const location = useLocation();
         });
       })
       .catch((error) => {
-        console.error("Profile update failed:", error);
-        setError("Failed to update profile info.");
+        console.error("update failed:", error);
+        setError("Failed to update");
       });
     })
     .catch((error) => {

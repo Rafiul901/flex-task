@@ -47,7 +47,8 @@ const router = createBrowserRouter([
       },
       {
         path:'/posts',
-        element:<Private><MyPostTasks></MyPostTasks></Private>
+        element:<Private><MyPostTasks></MyPostTasks></Private>,
+        
       },
       {
         path:'/task/:id',
