@@ -8,6 +8,11 @@ const MyPostedTasks = () => {
   const { user, loading } = useContext(AuthContext);
   const [myTasks, setMyTasks] = useState([]);
   const [loadingTasks, setLoadingTasks] = useState(true);
+  const [count,setCount]= useState(0);
+  const handleBid =()=>{
+    setCount(count => count+1);
+  }
+  
 
   const handleDelete = ({ _id }) => {
     Swal.fire({
@@ -20,7 +25,7 @@ const MyPostedTasks = () => {
       confirmButtonText: "Yes, delete it!"
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`https://backend-gray-eight-74.vercel.app/${_id}`, {
+        fetch(`https://backend-gray-eight-74.vercel.app/tasks/${_id}`, {
           method: 'DELETE'
         })
         .then(res => res.json())
@@ -107,8 +112,8 @@ const MyPostedTasks = () => {
                           >
                             Delete
                           </button>
-                          <button className="px-2 md:px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors text-xs md:text-sm">
-                            Bids
+                          <button onClick={handleBid} className="px-2 md:px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors text-xs md:text-sm">
+                            Bids ({count})
                           </button>
                         </div>
                       </td>

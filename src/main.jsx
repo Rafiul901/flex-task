@@ -59,7 +59,7 @@ const router = createBrowserRouter([
       {
         path:'/update/:id',
         element:<Private><Update></Update></Private>,
-        loader:({params})=> fetch(`https://backend-gray-eight-74.vercel.app/${params.id}`)
+        loader:({params})=> fetch(`https://backend-gray-eight-74.vercel.app/tasks/${params.id}`)
       }
  
     ]
